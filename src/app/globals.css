@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-paper: #fcfbf8;
+  --color-ink: #090804;
+  --color-blue: #3d56ba;
+  --color-red: #c40000;
+  --color-yellow: #ffd82f;
+  --color-muted: color-mix(in srgb, #090804 66%, transparent);
+  --color-hairline: color-mix(in srgb, #090804 9%, transparent);
+  /* Secondary text and rules on blue: tinted from paper, 5:1 or better. */
+  --color-on-blue-muted: color-mix(in srgb, #fcfbf8 86%, transparent);
+  --color-on-blue-hairline: color-mix(in srgb, #fcfbf8 24%, transparent);
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-brand);
+  --default-transition-duration: 150ms;
+}
+
+:root {
+  --duration-color: 150ms;
+  --duration-hover: 350ms;
+  --duration-size: 450ms;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    scroll-padding-top: 6rem;
+    scrollbar-color: var(--color-blue) transparent;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+    @variant md {
+      font-size: 1.25rem;
+      line-height: 1.5;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 4px;
+  }
+
+  /* A blue ring disappears on blue, so it flips to paper there. */
+  .on-blue :focus-visible {
+    outline-color: var(--color-paper);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant md {
+    padding-inline: 2.5rem;
+  }
+  @variant xl {
+    padding-inline: 4rem;
+  }
+}
+
+@utility section-space {
+  padding-block: clamp(6rem, 12vw, 12rem);
+}
+
+@utility type-hero {
+  font-size: clamp(40px, 5.4vw, 80px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+@utility type-section {
+  font-size: clamp(38px, 6vw, 84px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+@utility type-statement {
+  font-size: clamp(32px, 5vw, 68px);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+@utility type-closing {
+  font-size: clamp(44px, 9vw, 132px);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+@utility type-title {
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Lenis needs native smooth scrolling off while it drives the page. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.menu {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path var(--duration-size) var(--ease-brand),
+    display var(--duration-size) allow-discrete,
+    overlay var(--duration-size) allow-discrete;
+}
+.menu[open] {
+  clip-path: inset(0);
+  @starting-style {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
