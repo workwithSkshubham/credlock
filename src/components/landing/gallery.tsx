@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { LetterTile, type TileTone } from "@/components/motion/letter-tile";
 import { categories, reasons } from "@/data/landing";
 
-const reasonTones: TileTone[] = ["blue", "yellow", "ink", "blue"];
+const reasonTones: TileTone[] = ["blue", "yellow", "steel", "blue"];
 const sizes = [
   "w-[74vw] md:w-[38vw] lg:w-[34vw] self-end",
   "w-[62vw] md:w-[28vw] lg:w-[24vw] self-start",

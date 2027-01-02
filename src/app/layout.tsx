@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Work with confidence. Get paid with certainty. A prototype freelancing marketplace with milestone-based payments.",
 };
 
-export const viewport: Viewport = { themeColor: "#fcfbf8" };
+export const viewport: Viewport = { themeColor: "#e9f1f9" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -17,12 +17,12 @@ export function Closing() {
       <div ref={ref} aria-hidden="true" />
       <footer
         data-tone="blue"
-        className="on-blue sticky bottom-0 flex min-h-svh flex-col justify-between gap-12 overflow-hidden bg-blue pt-28 text-paper"
+        className="on-blue sticky bottom-0 flex min-h-svh flex-col justify-between gap-12 overflow-hidden bg-ink pt-28 text-paper"
       >
         <div className="shell">
           <h2 className="type-closing max-w-[11ch]">Start your first milestone</h2>
           <div className="mt-10">
-            <PillLink href="/home" tone="red">
+            <PillLink href="/home" tone="amber">
               Post a project
             </PillLink>
           </div>

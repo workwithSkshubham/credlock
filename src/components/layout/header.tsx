@@ -88,7 +88,7 @@ export function Header() {
         ref={menuRef}
         aria-label="Menu"
         data-lenis-prevent
-        className="menu m-0 h-dvh max-h-none w-screen max-w-none bg-yellow text-ink"
+        className="menu on-blue m-0 h-dvh max-h-none w-screen max-w-none bg-steel text-paper"
       >
         <div className="shell flex h-20 items-center justify-end">
           <button
