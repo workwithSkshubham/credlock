@@ -5,7 +5,7 @@ import { useRef } from "react";
 
 const starts = [0.3, 0.05, 0.4, 0, 0.25, 0.12, 0.35, 0.18];
 
-/** Blue columns retract at different speeds to hand over to the paper section. */
+/** Navy columns retract at different speeds to hand over to the paper section. */
 export function ColumnWipe() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -25,5 +25,5 @@ export function ColumnWipe() {
 
 function Column({ progress, start }: { progress: MotionValue<number>; start: number }) {
   const scaleY = useTransform(progress, [0.1 + start * 0.5, 0.55 + start], [1, 0]);
-  return <motion.span style={{ scaleY }} className="-mr-px h-full flex-1 origin-top bg-blue" />;
+  return <motion.span style={{ scaleY }} className="-mr-px h-full flex-1 origin-top bg-ink" />;
 }

@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const tones = {
-  red: "bg-red text-paper",
+  amber: "bg-yellow text-ink",
   outline: "border border-ink/25 text-ink",
-  paper: "border border-paper/50 bg-blue text-paper",
+  paper: "border border-paper/50 bg-ink text-paper",
 };
 
 export function PillLink({

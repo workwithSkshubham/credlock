@@ -2,16 +2,17 @@
 
 @theme {
   --color-*: initial;
-  --color-paper: #fcfbf8;
-  --color-ink: #090804;
-  --color-blue: #3d56ba;
-  --color-red: #c40000;
-  --color-yellow: #ffd82f;
-  --color-muted: color-mix(in srgb, #090804 66%, transparent);
-  --color-hairline: color-mix(in srgb, #090804 9%, transparent);
-  /* Secondary text and rules on blue: tinted from paper, 5:1 or better. */
-  --color-on-blue-muted: color-mix(in srgb, #fcfbf8 86%, transparent);
-  --color-on-blue-hairline: color-mix(in srgb, #fcfbf8 24%, transparent);
+  /* Brand kit palette. */
+  --color-paper: #e9f1f9; /* Cloud Mist: canvas */
+  --color-ink: #0d2237; /* Fibonacci Navy: type and dark sections */
+  --color-steel: #153759; /* Midnight Steel: depth and navigation */
+  --color-blue: #225990; /* Horizon Blue: interactive */
+  --color-yellow: #e99022; /* Golden Amber: accent and calls to action */
+  --color-muted: color-mix(in srgb, #0d2237 66%, transparent);
+  --color-hairline: color-mix(in srgb, #0d2237 9%, transparent);
+  /* Secondary text and rules on navy: tinted from paper, 5:1 or better. */
+  --color-on-blue-muted: color-mix(in srgb, #e9f1f9 86%, transparent);
+  --color-on-blue-hairline: color-mix(in srgb, #e9f1f9 24%, transparent);
 
   --breakpoint-*: initial;
   --breakpoint-md: 48rem;
@@ -71,7 +72,7 @@
     outline-offset: 4px;
   }
 
-  /* A blue ring disappears on blue, so it flips to paper there. */
+  /* A blue ring disappears on navy, so it flips to paper there. */
   .on-blue :focus-visible {
     outline-color: var(--color-paper);
   }

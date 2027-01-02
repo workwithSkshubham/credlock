@@ -6,7 +6,7 @@ import { LetterTile, type TileTone } from "@/components/motion/letter-tile";
 import { steppedProgress } from "@/components/motion/math";
 import { steps } from "@/data/landing";
 
-const tones: TileTone[] = ["paper", "yellow", "ink", "paper", "yellow"];
+const tones: TileTone[] = ["paper", "yellow", "steel", "paper", "yellow"];
 
 export function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,7 +55,7 @@ export function HowItWorks() {
       id="how-it-works"
       ref={sectionRef}
       data-tone="blue"
-      className="on-blue relative h-[600svh] -scroll-mt-24 bg-blue text-paper motion-reduce:h-auto"
+      className="on-blue relative h-[600svh] -scroll-mt-24 bg-ink text-paper motion-reduce:h-auto"
     >
       <h2 className="sr-only motion-reduce:not-sr-only">
         <span className="type-section shell block motion-reduce:pt-32">How it works</span>

@@ -4,6 +4,8 @@ import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
+const SCROLL_KEYS = new Set(["Home", "End", "PageUp", "PageDown", "ArrowUp", "ArrowDown", " "]);
+
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
@@ -31,6 +33,33 @@ export function SmoothScroll() {
       reduced.removeEventListener("change", sync);
       lenisRef.current?.destroy();
       lenisRef.current = null;
+    };
+  }, []);
+
+  // Lenis keeps steering for a second or two after a wheel scroll looks finished,
+  // and undoes any other scrolling meanwhile. Hand over as soon as the visitor
+  // uses the keyboard or scrollbar, or something else moves the page.
+  useEffect(() => {
+    const release = () => {
+      if (lenisRef.current?.isScrolling === "smooth") lenisRef.current.reset();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (SCROLL_KEYS.has(event.key)) release();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.clientX >= document.documentElement.clientWidth) release();
+    };
+    const onScroll = () => {
+      const lenis = lenisRef.current;
+      if (lenis && Math.abs(window.scrollY - lenis.animatedScroll) > 4) release();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

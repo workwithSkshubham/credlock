@@ -19,7 +19,7 @@ const ROWS = 3;
 const COLUMNS = 16;
 const PERSPECTIVE = 1000;
 const WALL_RADIUS = 950;
-const tileTones: TileTone[] = ["paper", "outline", "yellow", "outline", "paper", "ink", "outline"];
+const tileTones: TileTone[] = ["paper", "outline", "yellow", "outline", "paper", "steel", "outline"];
 
 const tiles = Array.from({ length: ROWS * COLUMNS }, (_, i) => ({
   letter: WORD[i % WORD.length],
@@ -106,6 +106,8 @@ export function Hero() {
       // The middle row makes way for the wordmark.
       if (tile.row === 0) opacity *= 1 - wordPresence;
 
+      const order = String(Math.round(z / 40) + 200);
+      if (el.style.zIndex !== order) el.style.zIndex = order;
       el.style.opacity = opacity.toFixed(3);
       el.style.visibility = opacity < 0.01 ? "hidden" : "visible";
       el.style.transform = `translate3d(${(x * unit).toFixed(1)}px,${(y * unit).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(turnY + wallTurn).toFixed(2)}deg) rotateZ(${turnZ.toFixed(2)}deg)`;
@@ -163,15 +165,18 @@ export function Hero() {
     <section
       ref={sectionRef}
       data-tone="blue"
-      className="on-blue relative h-[420svh] bg-blue text-paper motion-reduce:h-svh"
+      className="on-blue relative h-[420svh] bg-ink text-paper motion-reduce:h-svh"
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0"
-          style={{ perspective: PERSPECTIVE }}
         >
-          <div ref={stageRef} className="absolute top-1/2 left-1/2 transform-3d">
+          <div ref={stageRef}
+            // Perspective without a shared 3D space: sorting 48 overlapping tiles
+            // against each other stutters, so depth order is set by z-index.
+            style={{ perspective: PERSPECTIVE }}
+            className="absolute top-1/2 left-1/2">
             {tiles.map((tile, i) => (
               <div
                 key={i}
@@ -202,10 +207,10 @@ export function Hero() {
             {extrusion.map((layer) => (
               <span
                 key={layer}
-                className={`col-start-1 row-start-1 ${layer === extrusion.length - 1 ? "text-yellow" : "text-ink"}`}
+                className={`col-start-1 row-start-1 ${layer === extrusion.length - 1 ? "text-yellow" : "text-steel"}`}
                 style={{ transform: `translateZ(${(layer - extrusion.length) * 5}px)` }}
               >
-                CredLock
+                Credlock
               </span>
             ))}
           </motion.div>
@@ -225,7 +230,7 @@ export function Hero() {
               A freelancing marketplace where every milestone is funded before the work starts.
             </p>
             <div data-clear className="flex w-fit shrink-0 flex-wrap gap-3">
-              <PillLink href="/home" tone="red">
+              <PillLink href="/home" tone="amber">
                 Post a project
               </PillLink>
               <PillLink href="/home" tone="paper">

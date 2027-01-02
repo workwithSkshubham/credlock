@@ -2,7 +2,7 @@ const tones = {
   paper: "bg-paper text-blue",
   yellow: "bg-yellow text-ink",
   blue: "bg-blue text-paper",
-  ink: "bg-ink text-yellow",
+  steel: "bg-steel text-yellow",
   outline: "border border-paper/50 text-paper",
 };
 
